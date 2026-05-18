@@ -1,0 +1,185 @@
+---
+import { getEntry } from 'astro:content';
+
+const entry = await getEntry('home', 'index');
+if (!entry) {
+  throw new Error('Home content not found');
+}
+
+const data = entry.data;
+---
+
+<html lang="en" class="h-full bg-[#0E0C1A]">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{data.title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="relative flex h-full min-h-screen items-center justify-center overflow-hidden bg-[#0E0C1A] text-[#FAF7F2] antialiased">
+    <div class="radial-glow" aria-hidden="true"></div>
+    <div id="starfield" class="starfield" aria-hidden="true"></div>
+
+    <main class="relative z-10 mx-auto flex w-full max-w-2xl flex-col items-center px-6 text-center">
+      <p class="text-[0.7rem] uppercase tracking-[0.18em] text-[#E8B84B]">{data.eyebrow}</p>
+      <h1 class="mt-5 font-[Playfair_Display] text-[clamp(2.4rem,8vw,4rem)] font-normal leading-[1.1]">
+        <span class="block">{data.heading_line_1}</span>
+        <span class="block italic text-[#E8B84B]">{data.heading_line_2}</span>
+      </h1>
+      <p class="mt-6 max-w-[33rem] font-[DM_Sans] text-base leading-[1.65] text-white/55">{data.subtitle}</p>
+
+      <div class="juggle mt-10" aria-hidden="true">
+        <span class="ball ball-1"></span>
+        <span class="ball ball-2"></span>
+        <span class="ball ball-3"></span>
+      </div>
+
+      <div class="mt-10 inline-flex items-center gap-2 rounded-full border border-[rgba(124,92,191,0.6)] px-[1.4rem] py-[0.5rem] font-[DM_Sans] text-sm font-medium">
+        <span class="badge-dot"></span>
+        <span>{data.badge_text}</span>
+      </div>
+    </main>
+
+    <script>
+      const container = document.getElementById('starfield');
+      const starCount = 80;
+      if (container) {
+        for (let i = 0; i < starCount; i += 1) {
+          const star = document.createElement('div');
+          star.className = 'star';
+          star.style.left = `${Math.random() * 100}%`;
+          star.style.top = `${Math.random() * 100}%`;
+          star.style.setProperty('--size', `${Math.random() * 2 + 1}px`);
+          star.style.setProperty('--duration', `${Math.random() * 4 + 2}s`);
+          star.style.setProperty('--delay', `${Math.random() * 6}s`);
+          star.style.setProperty('--peak', `${Math.random() * 0.7 + 0.3}`);
+          container.appendChild(star);
+        }
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  .radial-glow {
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124, 92, 191, 0.07) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .starfield {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .star {
+    position: absolute;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: #ffffff;
+    opacity: 0;
+    animation: twinkle var(--duration) ease-in-out infinite;
+    animation-delay: var(--delay);
+  }
+
+  @keyframes twinkle {
+    0%, 100% {
+      opacity: 0;
+    }
+    50% {
+      opacity: var(--peak);
+    }
+  }
+
+  .juggle {
+    position: relative;
+    width: 100px;
+    height: 80px;
+  }
+
+  .ball {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    animation-duration: 1.6s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+  }
+
+  .ball-1 {
+    background: #E8B84B;
+    animation-name: arc1;
+    animation-delay: 0s;
+  }
+
+  .ball-2 {
+    background: #7C5CBF;
+    animation-name: arc2;
+    animation-delay: 0.53s;
+  }
+
+  .ball-3 {
+    background: #C8391A;
+    animation-name: arc3;
+    animation-delay: 1.07s;
+  }
+
+  @keyframes arc1 {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(18px, -52px); }
+    50% { transform: translate(39px, -8px); }
+    75% { transform: translate(18px, -52px); }
+  }
+
+  @keyframes arc2 {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(18px, -52px); }
+    50% { transform: translate(39px, -8px); }
+    75% { transform: translate(18px, -52px); }
+  }
+
+  @keyframes arc3 {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(18px, -52px); }
+    50% { transform: translate(39px, -8px); }
+    75% { transform: translate(18px, -52px); }
+  }
+
+  .badge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #7C5CBF;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 0.5;
+    }
+    50% {
+      transform: scale(1.35);
+      opacity: 1;
+    }
+  }
+</style>

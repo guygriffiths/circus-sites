@@ -1,0 +1,28 @@
+backend:
+  name: github
+  repo: GITHUB_USERNAME/circus-sites
+  branch: main
+  base_url: https://CLOUDFLARE_WORKER_URL
+
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - name: home
+    label: Home Page
+    files:
+      - name: home
+        label: Home Page Content
+        file: src/content/home/index.md
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Tagline, name: tagline, widget: string }
+          - { label: Intro, name: intro, widget: text }
+          - { label: Body, name: body, widget: text }
+          - { label: "Offering 1", name: offering_1, widget: string }
+          - { label: "Offering 2", name: offering_2, widget: string }
+          - { label: "Offering 3", name: offering_3, widget: string }
+          - { label: Email, name: email, widget: string }
+          - { label: "Facebook URL", name: facebook_url, widget: string }
+          - { label: "Instagram URL", name: instagram_url, widget: string }
+          - { label: "Footer Text", name: footer_text, widget: string }

@@ -1,0 +1,112 @@
+---
+import { getEntry } from 'astro:content';
+
+const entry = await getEntry('home', 'index');
+if (!entry) {
+  throw new Error('Home content not found');
+}
+
+const data = entry.data;
+const parts = data.title.split('Feel Good');
+const [before = '', after = ''] = parts;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{data.title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="min-h-screen bg-[#FAF7F2] text-[#1C1A17] antialiased">
+    <div class="decor-rings" aria-hidden="true"></div>
+    <div class="mx-auto flex min-h-screen max-w-[640px] flex-col px-6">
+      <header class="border-b border-[#d8d2c9] pb-8 pt-12 text-center">
+        <div class="mx-auto mb-6 flex h-[72px] w-[72px] items-center justify-center rounded-full border-[1.5px] border-[#1C1A17]">
+          <span class="font-[Fraunces] text-3xl font-light italic text-[#C8391A]">✦</span>
+        </div>
+        <h1 class="font-[Fraunces] text-[clamp(2rem,6vw,3.2rem)] font-light leading-[1.08]">
+          {before}<em class="font-light italic text-[#C8391A]">Feel Good</em>{after}
+        </h1>
+        <p class="mt-4 text-[0.7rem] uppercase tracking-[0.04em] text-[#4A4640]">{data.tagline}</p>
+      </header>
+
+      <main class="flex-1 py-10">
+        <p class="font-[Fraunces] text-[clamp(1.2rem,3vw,1.5rem)] font-light leading-[1.55] text-[#1C1A17]">
+          {data.intro.split('focus on accessibility')[0]}<strong class="font-semibold">focus on accessibility</strong>{data.intro.split('focus on accessibility')[1]}
+        </p>
+
+        <p class="mt-6 font-[DM_Sans] text-base leading-[1.75] text-[#4A4640]">{data.body}</p>
+
+        <section class="mt-8 overflow-hidden rounded-[4px] border border-[#d8d2c9]">
+          <div class="grid grid-cols-3 text-center">
+            <div class="px-3 py-4">
+              <p class="text-[0.65rem] uppercase tracking-[0.08em] text-[#D4963A]">Format</p>
+              <p class="mt-2 font-[Fraunces] text-[1.02rem] font-semibold leading-tight">{data.offering_1}</p>
+            </div>
+            <div class="border-x border-[#d8d2c9] px-3 py-4">
+              <p class="text-[0.65rem] uppercase tracking-[0.08em] text-[#D4963A]">Format</p>
+              <p class="mt-2 font-[Fraunces] text-[1.02rem] font-semibold leading-tight">{data.offering_2}</p>
+            </div>
+            <div class="px-3 py-4">
+              <p class="text-[0.65rem] uppercase tracking-[0.08em] text-[#D4963A]">For</p>
+              <p class="mt-2 font-[Fraunces] text-[1.02rem] font-semibold leading-tight">{data.offering_3}</p>
+            </div>
+          </div>
+        </section>
+
+        <hr class="my-10 border-[#d8d2c9]" />
+
+        <p class="text-[0.7rem] uppercase tracking-[0.1em] text-[#4A4640]">Get in touch</p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a
+            class="inline-flex rounded-[2px] border border-[#1C1A17] bg-[#C8391A] px-[1.1rem] py-[0.6rem] font-[DM_Sans] text-sm font-medium text-white transition hover:bg-[#FAF7F2] hover:text-[#1C1A17]"
+            href={`mailto:${data.email}`}
+          >
+            Email
+          </a>
+          <a
+            class="inline-flex rounded-[2px] border border-[#1C1A17] px-[1.1rem] py-[0.6rem] font-[DM_Sans] text-sm font-medium transition hover:bg-[#1C1A17] hover:text-[#FAF7F2]"
+            href={data.facebook_url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Facebook
+          </a>
+          <a
+            class="inline-flex rounded-[2px] border border-[#1C1A17] px-[1.1rem] py-[0.6rem] font-[DM_Sans] text-sm font-medium transition hover:bg-[#1C1A17] hover:text-[#FAF7F2]"
+            href={data.instagram_url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Instagram
+          </a>
+        </div>
+      </main>
+
+      <footer class="border-t border-[#d8d2c9] py-5 text-center text-[0.8rem] text-[#4A4640] opacity-60">
+        {data.footer_text}
+      </footer>
+    </div>
+  </body>
+</html>
+
+<style>
+  .decor-rings {
+    position: fixed;
+    right: -150px;
+    top: -150px;
+    width: 460px;
+    height: 460px;
+    border-radius: 9999px;
+    border: 1px solid rgba(200, 57, 26, 0.12);
+    box-shadow: 0 0 0 90px rgba(200, 57, 26, 0.06), 0 0 0 180px rgba(200, 57, 26, 0.04);
+    pointer-events: none;
+    z-index: 0;
+  }
+</style>
