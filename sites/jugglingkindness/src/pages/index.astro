@@ -49,6 +49,7 @@ const data = entry.data;
       const container = document.getElementById('starfield');
       const starCount = 80;
       if (container) {
+        const fragment = document.createDocumentFragment();
         for (let i = 0; i < starCount; i += 1) {
           const star = document.createElement('div');
           star.className = 'star';
@@ -58,8 +59,9 @@ const data = entry.data;
           star.style.setProperty('--duration', `${Math.random() * 4 + 2}s`);
           star.style.setProperty('--delay', `${Math.random() * 6}s`);
           star.style.setProperty('--peak', `${Math.random() * 0.7 + 0.3}`);
-          container.appendChild(star);
+          fragment.appendChild(star);
         }
+        container.appendChild(fragment);
       }
     </script>
   </body>
@@ -127,37 +129,23 @@ const data = entry.data;
 
   .ball-1 {
     background: #E8B84B;
-    animation-name: arc1;
+    animation-name: arc;
     animation-delay: 0s;
   }
 
   .ball-2 {
     background: #7C5CBF;
-    animation-name: arc2;
+    animation-name: arc;
     animation-delay: 0.53s;
   }
 
   .ball-3 {
     background: #C8391A;
-    animation-name: arc3;
+    animation-name: arc;
     animation-delay: 1.07s;
   }
 
-  @keyframes arc1 {
-    0%, 100% { transform: translate(0, 0); }
-    25% { transform: translate(18px, -52px); }
-    50% { transform: translate(39px, -8px); }
-    75% { transform: translate(18px, -52px); }
-  }
-
-  @keyframes arc2 {
-    0%, 100% { transform: translate(0, 0); }
-    25% { transform: translate(18px, -52px); }
-    50% { transform: translate(39px, -8px); }
-    75% { transform: translate(18px, -52px); }
-  }
-
-  @keyframes arc3 {
+  @keyframes arc {
     0%, 100% { transform: translate(0, 0); }
     25% { transform: translate(18px, -52px); }
     50% { transform: translate(39px, -8px); }

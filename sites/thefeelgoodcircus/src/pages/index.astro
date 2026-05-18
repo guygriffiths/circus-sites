@@ -7,8 +7,12 @@ if (!entry) {
 }
 
 const data = entry.data;
-const parts = data.title.split('Feel Good');
-const [before = '', after = ''] = parts;
+const titleKey = 'Feel Good';
+const titleHasKey = data.title.includes(titleKey);
+const [before = '', after = ''] = titleHasKey ? data.title.split(titleKey) : [data.title, ''];
+const introKey = 'focus on accessibility';
+const introParts = data.intro.split(introKey);
+const introHasKey = introParts.length > 1;
 ---
 
 <html lang="en">
@@ -31,14 +35,20 @@ const [before = '', after = ''] = parts;
           <span class="font-[Fraunces] text-3xl font-light italic text-[#C8391A]">✦</span>
         </div>
         <h1 class="font-[Fraunces] text-[clamp(2rem,6vw,3.2rem)] font-light leading-[1.08]">
-          {before}<em class="font-light italic text-[#C8391A]">Feel Good</em>{after}
+          {before}{titleHasKey ? <em class="font-light italic text-[#C8391A]">{titleKey}</em> : null}{after}
         </h1>
         <p class="mt-4 text-[0.7rem] uppercase tracking-[0.04em] text-[#4A4640]">{data.tagline}</p>
       </header>
 
       <main class="flex-1 py-10">
         <p class="font-[Fraunces] text-[clamp(1.2rem,3vw,1.5rem)] font-light leading-[1.55] text-[#1C1A17]">
-          {data.intro.split('focus on accessibility')[0]}<strong class="font-semibold">focus on accessibility</strong>{data.intro.split('focus on accessibility')[1]}
+          {introHasKey ? (
+            <>
+              {introParts[0]}<strong class="font-semibold">{introKey}</strong>{introParts[1]}
+            </>
+          ) : (
+            data.intro
+          )}
         </p>
 
         <p class="mt-6 font-[DM_Sans] text-base leading-[1.75] text-[#4A4640]">{data.body}</p>
