@@ -4,20 +4,69 @@ backend:
   branch: main
   base_url: https://CLOUDFLARE_WORKER_URL
 
-media_folder: public/images
+media_folder: sites/jugglingkindness/public/images
 public_folder: /images
 
 collections:
   - name: home
-    label: Home Page
+    label: "Home Page"
     files:
       - name: home
-        label: Home Page Content
-        file: src/content/home/index.md
+        label: "Home Page"
+        file: sites/jugglingkindness/src/content/home/index.md
         fields:
-          - { label: Title, name: title, widget: string }
-          - { label: Eyebrow, name: eyebrow, widget: string }
-          - { label: "Heading line 1", name: heading_line_1, widget: string }
-          - { label: "Heading line 2", name: heading_line_2, widget: string }
-          - { label: Subtitle, name: subtitle, widget: text }
-          - { label: "Badge text", name: badge_text, widget: string }
+          - { label: "Heading", name: manifesto_heading, widget: string }
+          - { label: "Intro", name: manifesto_intro, widget: text }
+          - { label: "Body", name: manifesto_body, widget: markdown }
+          - { label: "CTA label", name: manifesto_cta_label, widget: string }
+          - { label: "CTA URL", name: manifesto_cta_url, widget: string }
+
+  - name: workshops
+    label: "Workshops Page"
+    files:
+      - name: workshops
+        label: "Workshops Page"
+        file: sites/jugglingkindness/src/content/workshops/index.md
+        fields:
+          - { label: "Title", name: title, widget: string }
+          - { label: "Intro", name: intro, widget: text }
+          - { label: "What happens heading", name: what_happens_heading, widget: string }
+          - { label: "What happens body", name: what_happens_body, widget: markdown }
+          - { label: "Who for heading", name: who_for_heading, widget: string }
+          - { label: "Who for body", name: who_for_body, widget: text }
+          - { label: "Image alt", name: image_alt, widget: string }
+          - { label: "CTA heading", name: cta_heading, widget: string }
+          - { label: "CTA body", name: cta_body, widget: text }
+          - { label: "CTA label", name: cta_label, widget: string }
+          - { label: "CTA URL", name: cta_url, widget: string }
+
+  - name: contact
+    label: "Contact Page"
+    files:
+      - name: contact
+        label: "Contact Page"
+        file: sites/jugglingkindness/src/content/contact/index.md
+        fields:
+          - { label: "Title", name: title, widget: string }
+          - { label: "Intro", name: intro, widget: text }
+          - { label: "Email", name: email, widget: string }
+
+  - name: reading
+    label: "Reading & Links"
+    folder: sites/jugglingkindness/src/content/reading
+    create: true
+    fields:
+      - { label: "Title", name: title, widget: string }
+      - { label: "Author", name: author, widget: string, required: false }
+      - { label: "Type", name: type, widget: select, options: ["book", "link", "article"] }
+      - { label: "URL", name: url, widget: string, required: false }
+      - { label: "Description", name: description, widget: text }
+
+  - name: downloads
+    label: "Downloads"
+    folder: sites/jugglingkindness/src/content/downloads
+    create: true
+    fields:
+      - { label: "Title", name: title, widget: string }
+      - { label: "Description", name: description, widget: text }
+      - { label: "File path", name: file, widget: string }

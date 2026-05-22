@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+
+export interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'Juggling Kindness — circus and conversation about what kindness means.' } = Astro.props;
+const pathname = Astro.url.pathname;
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} — Juggling Kindness</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Star field -->
+    <div id="star-field" aria-hidden="true"></div>
+
+    <!-- Decorative rings -->
+    <div class="ring" aria-hidden="true" style="width:400px;height:400px;top:-80px;right:-80px;"></div>
+    <div class="ring" aria-hidden="true" style="width:320px;height:320px;bottom:-60px;left:-80px;"></div>
+
+    <nav>
+      <a href="/" class="nav-brand">Juggling Kindness</a>
+      <ul class="nav-links">
+        <li><a href="/" aria-current={pathname === '/' ? 'page' : undefined}>Home</a></li>
+        <li><a href="/workshops" aria-current={pathname === '/workshops' ? 'page' : undefined}>Workshops</a></li>
+        <li><a href="/resources" aria-current={pathname === '/resources' ? 'page' : undefined}>Resources</a></li>
+        <li><a href="/contact" aria-current={pathname === '/contact' ? 'page' : undefined}>Contact</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer>
+      <span class="nav-brand">Juggling Kindness</span>
+      <p class="footer-copyright">© 2025 Juggling Kindness</p>
+    </footer>
+
+    <script>
+      const field = document.getElementById('star-field');
+      if (field) {
+        for (let i = 0; i < 80; i++) {
+          const star = document.createElement('div');
+          star.className = 'star';
+          const size = 1 + Math.random() * 2;
+          const x = Math.random() * 100;
+          const y = Math.random() * 100;
+          const duration = 2 + Math.random() * 4;
+          const delay = Math.random() * 6;
+          const peak = 0.3 + Math.random() * 0.7;
+          star.style.cssText = `
+            width: ${size}px;
+            height: ${size}px;
+            left: ${x}%;
+            top: ${y}%;
+            --d: ${duration}s;
+            --delay: ${delay}s;
+            --peak: ${peak};
+          `;
+          field.appendChild(star);
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -4,25 +4,71 @@ backend:
   branch: main
   base_url: https://CLOUDFLARE_WORKER_URL
 
-media_folder: public/images
+media_folder: sites/thefeelgoodcircus/public/images
 public_folder: /images
 
 collections:
   - name: home
-    label: Home Page
+    label: "Home Page"
     files:
       - name: home
-        label: Home Page Content
-        file: src/content/home/index.md
+        label: "Home Page"
+        file: sites/thefeelgoodcircus/src/content/home/index.md
         fields:
-          - { label: Title, name: title, widget: string }
-          - { label: Tagline, name: tagline, widget: string }
-          - { label: Intro, name: intro, widget: text }
-          - { label: Body, name: body, widget: text }
-          - { label: "Offering 1", name: offering_1, widget: string }
-          - { label: "Offering 2", name: offering_2, widget: string }
-          - { label: "Offering 3", name: offering_3, widget: string }
-          - { label: Email, name: email, widget: string }
+          - { label: "Hero heading", name: hero_heading, widget: string }
+          - { label: "Hero subheading", name: hero_subheading, widget: text }
+          - { label: "Hero CTA label", name: hero_cta_label, widget: string }
+          - { label: "Hero CTA URL", name: hero_cta_url, widget: string }
+          - { label: "About teaser", name: about_teaser, widget: text }
+          - { label: "About CTA label", name: about_cta_label, widget: string }
+          - { label: "About CTA URL", name: about_cta_url, widget: string }
+
+  - name: about
+    label: "About Page"
+    files:
+      - name: about
+        label: "About Page"
+        file: sites/thefeelgoodcircus/src/content/about/index.md
+        fields:
+          - { label: "Title", name: title, widget: string }
+          - { label: "Photo alt text", name: photo_alt, widget: string }
+          - { label: "Intro", name: intro, widget: text }
+          - { label: "Body", name: body, widget: markdown }
+          - { label: "Values heading", name: values_heading, widget: string }
+          - label: "Values"
+            name: values
+            widget: list
+            field: { label: Value, name: value, widget: string }
+
+  - name: sessions
+    label: "Sessions Page"
+    files:
+      - name: sessions
+        label: "Sessions Page"
+        file: sites/thefeelgoodcircus/src/content/sessions/index.md
+        fields:
+          - { label: "Title", name: title, widget: string }
+          - { label: "Intro", name: intro, widget: text }
+          - { label: "One-off title", name: one_off_title, widget: string }
+          - { label: "One-off body", name: one_off_body, widget: text }
+          - { label: "One-off CTA", name: one_off_cta, widget: string }
+          - { label: "Course title", name: course_title, widget: string }
+          - { label: "Course body", name: course_body, widget: text }
+          - { label: "Course CTA", name: course_cta, widget: string }
+          - { label: "Contact URL", name: contact_url, widget: string }
+          - { label: "Session image alt text", name: session_image_alt, widget: string }
+
+  - name: contact
+    label: "Contact Page"
+    files:
+      - name: contact
+        label: "Contact Page"
+        file: sites/thefeelgoodcircus/src/content/contact/index.md
+        fields:
+          - { label: "Title", name: title, widget: string }
+          - { label: "Intro", name: intro, widget: text }
+          - { label: "Email", name: email, widget: string }
           - { label: "Facebook URL", name: facebook_url, widget: string }
           - { label: "Instagram URL", name: instagram_url, widget: string }
-          - { label: "Footer Text", name: footer_text, widget: string }
+          - { label: "Facebook label", name: facebook_label, widget: string }
+          - { label: "Instagram label", name: instagram_label, widget: string }

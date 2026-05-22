@@ -1,0 +1,148 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const readingItems = await getCollection('reading');
+const downloadItems = await getCollection('downloads');
+---
+<Base title="Resources">
+  <section class="resources">
+    <div class="container">
+      <h1>Resources</h1>
+
+      <section class="resources-section">
+        <h2>Reading &amp; Links</h2>
+        <div class="reading-grid">
+          {readingItems.map((item) => (
+            <div class="card reading-card">
+              <span class="type-badge">{item.data.type}</span>
+              <h3>{item.data.title}</h3>
+              {item.data.author && <p class="author">{item.data.author}</p>}
+              <p class="description">{item.data.description}</p>
+              {item.data.url && (
+                <a href={item.data.url} target="_blank" rel="noopener" class="view-link">View →</a>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="resources-section">
+        <h2>Downloads</h2>
+        <div class="downloads-grid">
+          {downloadItems.map((item) => (
+            <div class="card download-card">
+              <span class="download-icon" aria-hidden="true">↓</span>
+              <h3>{item.data.title}</h3>
+              <p>{item.data.description}</p>
+              <a href={item.data.file} class="btn-ghost" download>Download</a>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .resources {
+    padding: var(--space-lg) 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .resources > .container > h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--gold);
+    margin-bottom: var(--space-lg);
+  }
+
+  .resources-section {
+    margin-bottom: var(--space-xl);
+  }
+
+  .resources-section h2 {
+    font-size: 1.5rem;
+    color: var(--gold);
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-xs);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .reading-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+  }
+
+  @media (max-width: 800px) {
+    .reading-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .downloads-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+  }
+
+  @media (max-width: 600px) {
+    .downloads-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .type-badge {
+    display: inline-block;
+    color: var(--gold);
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: var(--space-xs);
+  }
+
+  .reading-card h3,
+  .download-card h3 {
+    font-size: 1.1rem;
+    color: var(--star);
+    margin-bottom: 0.25rem;
+  }
+
+  .author {
+    font-size: 0.9rem;
+    color: var(--star-soft);
+    margin-bottom: var(--space-xs);
+  }
+
+  .description {
+    font-size: 0.9rem;
+    color: var(--star-soft);
+    line-height: 1.6;
+    margin-bottom: var(--space-sm);
+  }
+
+  .view-link {
+    color: var(--gold);
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+
+  .view-link:hover {
+    text-decoration: underline;
+  }
+
+  .download-icon {
+    display: block;
+    font-size: 1.5rem;
+    margin-bottom: var(--space-xs);
+    color: var(--gold);
+  }
+
+  .download-card p {
+    font-size: 0.9rem;
+    color: var(--star-soft);
+    margin-bottom: var(--space-sm);
+  }
+</style>
