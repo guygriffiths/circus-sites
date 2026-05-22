@@ -1,0 +1,122 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEntry } from 'astro:content';
+
+const entry = await getEntry('about', 'index');
+const { title, photo_alt, intro, body, values_heading, values } = entry.data;
+---
+<!-- Photo: Unsplash (unsplash.com) -->
+<Base title="About">
+  <section class="about-hero">
+    <div class="container about-inner">
+      <div class="about-photo">
+        <img
+          src="/images/about.jpg"
+          alt={photo_alt}
+          class="img-circle"
+          width="300"
+          height="300"
+        />
+      </div>
+      <div class="about-text">
+        <h1>{title}</h1>
+        <p class="intro">{intro}</p>
+        <div class="body-text">
+          {body.split('\n\n').map((para: string) => (
+            <p>{para}</p>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="values">
+    <div class="container">
+      <h2>{values_heading}</h2>
+      <ul class="values-list">
+        {values.map((v: string) => (
+          <li><span class="dot" aria-hidden="true">●</span>{v}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .about-hero {
+    padding: var(--space-lg) 0;
+  }
+
+  .about-inner {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: var(--space-lg);
+    align-items: start;
+  }
+
+  @media (max-width: 700px) {
+    .about-inner {
+      grid-template-columns: 1fr;
+    }
+    .about-photo {
+      display: flex;
+      justify-content: center;
+    }
+  }
+
+  .about-photo img {
+    width: 300px;
+    height: 300px;
+  }
+
+  .about-text h1 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 600;
+    margin-bottom: var(--space-sm);
+  }
+
+  .intro {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--ink-soft);
+    margin-bottom: var(--space-md);
+  }
+
+  .body-text p {
+    margin-bottom: var(--space-sm);
+    line-height: 1.7;
+  }
+
+  .values {
+    padding: var(--space-lg) 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .values h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 600;
+    margin-bottom: var(--space-md);
+  }
+
+  .values-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .values-list li {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .dot {
+    color: var(--accent);
+    font-style: normal;
+  }
+</style>

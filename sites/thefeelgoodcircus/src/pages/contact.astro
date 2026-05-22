@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEntry } from 'astro:content';
+
+const entry = await getEntry('contact', 'index');
+const { title, intro, email, facebook_url, instagram_url, facebook_label, instagram_label } = entry.data;
+---
+<Base title="Contact">
+  <section class="contact">
+    <div class="container contact-inner">
+      <h1>{title}</h1>
+      <p class="intro">{intro}</p>
+      <div class="contact-links">
+        <a href={`mailto:${email}`} class="btn-primary contact-btn">{email}</a>
+        <a href={facebook_url} target="_blank" rel="noopener" class="btn-ghost contact-btn">{facebook_label}</a>
+        <a href={instagram_url} target="_blank" rel="noopener" class="btn-ghost contact-btn">{instagram_label}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact {
+    padding: var(--space-lg) 0;
+  }
+
+  .contact-inner {
+    max-width: 560px;
+  }
+
+  .contact h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 600;
+    margin-bottom: var(--space-sm);
+  }
+
+  .intro {
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+    margin-bottom: var(--space-lg);
+    line-height: 1.6;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .contact-btn {
+    display: block;
+    text-align: center;
+    width: 100%;
+    padding: 0.9rem 1.4rem;
+    font-size: 1rem;
+  }
+</style>

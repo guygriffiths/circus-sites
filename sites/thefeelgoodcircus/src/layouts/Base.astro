@@ -1,0 +1,50 @@
+---
+import '../styles/global.css';
+
+export interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'Accessible circus skills workshops in Leeds.' } = Astro.props;
+const pathname = Astro.url.pathname;
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} — The Feel Good Circus</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="ring" aria-hidden="true" style="width:400px;height:400px;top:-80px;right:-80px;"></div>
+    <div class="ring" aria-hidden="true" style="width:280px;height:280px;top:60px;right:-60px;"></div>
+
+    <nav>
+      <a href="/" class="nav-brand">The Feel Good Circus</a>
+      <ul class="nav-links">
+        <li><a href="/" aria-current={pathname === '/' ? 'page' : undefined}>Home</a></li>
+        <li><a href="/about" aria-current={pathname === '/about' ? 'page' : undefined}>About</a></li>
+        <li><a href="/sessions" aria-current={pathname === '/sessions' ? 'page' : undefined}>Sessions</a></li>
+        <li><a href="/contact" aria-current={pathname === '/contact' ? 'page' : undefined}>Contact</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer>
+      <span class="nav-brand">The Feel Good Circus</span>
+      <div class="footer-social">
+        <a href="mailto:thefeelgoodcircus@gmail.com">Email</a>
+        <a href="https://www.facebook.com/thefeelgoodcircus" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/the.feel.good.circus/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <p class="footer-copyright">© 2025 The Feel Good Circus</p>
+    </footer>
+  </body>
+</html>

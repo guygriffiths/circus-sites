@@ -1,122 +1,172 @@
 ---
+import Base from '../layouts/Base.astro';
 import { getEntry } from 'astro:content';
 
 const entry = await getEntry('home', 'index');
-if (!entry) {
-  throw new Error('Home content not found');
-}
-
-const data = entry.data;
-const titleKey = 'Feel Good';
-const titleHasKey = data.title.includes(titleKey);
-const [before = '', after = ''] = titleHasKey ? data.title.split(titleKey) : [data.title, ''];
-const introKey = 'focus on accessibility';
-const introParts = data.intro.split(introKey);
-const introHasKey = introParts.length > 1;
+const { hero_heading, hero_subheading, hero_cta_label, hero_cta_url, about_teaser, about_cta_label, about_cta_url } = entry.data;
 ---
-
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>{data.title}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="min-h-screen bg-[#FAF7F2] text-[#1C1A17] antialiased">
-    <div class="decor-rings" aria-hidden="true"></div>
-    <div class="mx-auto flex min-h-screen max-w-[640px] flex-col px-6">
-      <header class="border-b border-[#d8d2c9] pb-8 pt-12 text-center">
-        <div class="mx-auto mb-6 flex h-[72px] w-[72px] items-center justify-center rounded-full border-[1.5px] border-[#1C1A17]">
-          <span class="font-[Fraunces] text-3xl font-light italic text-[#C8391A]">✦</span>
-        </div>
-        <h1 class="font-[Fraunces] text-[clamp(2rem,6vw,3.2rem)] font-light leading-[1.08]">
-          {before}{titleHasKey ? <em class="font-light italic text-[#C8391A]">{titleKey}</em> : null}{after}
-        </h1>
-        <p class="mt-4 text-[0.7rem] uppercase tracking-[0.04em] text-[#4A4640]">{data.tagline}</p>
-      </header>
-
-      <main class="flex-1 py-10">
-        <p class="font-[Fraunces] text-[clamp(1.2rem,3vw,1.5rem)] font-light leading-[1.55] text-[#1C1A17]">
-          {introHasKey ? (
-            <>
-              {introParts[0]}<strong class="font-semibold">{introKey}</strong>{introParts[1]}
-            </>
-          ) : (
-            data.intro
-          )}
-        </p>
-
-        <p class="mt-6 font-[DM_Sans] text-base leading-[1.75] text-[#4A4640]">{data.body}</p>
-
-        <section class="mt-8 overflow-hidden rounded-[4px] border border-[#d8d2c9]">
-          <div class="grid grid-cols-3 text-center">
-            <div class="px-3 py-4">
-              <p class="text-[0.65rem] uppercase tracking-[0.08em] text-[#D4963A]">Format</p>
-              <p class="mt-2 font-[Fraunces] text-[1.02rem] font-semibold leading-tight">{data.offering_1}</p>
-            </div>
-            <div class="border-x border-[#d8d2c9] px-3 py-4">
-              <p class="text-[0.65rem] uppercase tracking-[0.08em] text-[#D4963A]">Format</p>
-              <p class="mt-2 font-[Fraunces] text-[1.02rem] font-semibold leading-tight">{data.offering_2}</p>
-            </div>
-            <div class="px-3 py-4">
-              <p class="text-[0.65rem] uppercase tracking-[0.08em] text-[#D4963A]">For</p>
-              <p class="mt-2 font-[Fraunces] text-[1.02rem] font-semibold leading-tight">{data.offering_3}</p>
-            </div>
-          </div>
-        </section>
-
-        <hr class="my-10 border-[#d8d2c9]" />
-
-        <p class="text-[0.7rem] uppercase tracking-[0.1em] text-[#4A4640]">Get in touch</p>
-        <div class="mt-4 flex flex-wrap gap-3">
-          <a
-            class="inline-flex rounded-[2px] border border-[#1C1A17] bg-[#C8391A] px-[1.1rem] py-[0.6rem] font-[DM_Sans] text-sm font-medium text-white transition hover:bg-[#FAF7F2] hover:text-[#1C1A17]"
-            href={`mailto:${data.email}`}
-          >
-            Email
-          </a>
-          <a
-            class="inline-flex rounded-[2px] border border-[#1C1A17] px-[1.1rem] py-[0.6rem] font-[DM_Sans] text-sm font-medium transition hover:bg-[#1C1A17] hover:text-[#FAF7F2]"
-            href={data.facebook_url}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Facebook
-          </a>
-          <a
-            class="inline-flex rounded-[2px] border border-[#1C1A17] px-[1.1rem] py-[0.6rem] font-[DM_Sans] text-sm font-medium transition hover:bg-[#1C1A17] hover:text-[#FAF7F2]"
-            href={data.instagram_url}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Instagram
-          </a>
-        </div>
-      </main>
-
-      <footer class="border-t border-[#d8d2c9] py-5 text-center text-[0.8rem] text-[#4A4640] opacity-60">
-        {data.footer_text}
-      </footer>
+<!-- Photo: Unsplash (unsplash.com) -->
+<Base title="Home">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h1>{hero_heading}</h1>
+        <p class="hero-sub">{hero_subheading}</p>
+        <a href={hero_cta_url} class="btn-primary">{hero_cta_label}</a>
+      </div>
+      <div class="hero-image-wrap">
+        <div class="hero-ring" aria-hidden="true"></div>
+        <img
+          src="/images/hero.jpg"
+          alt="A joyful community workshop"
+          class="img-circle hero-img"
+          width="400"
+          height="400"
+        />
+      </div>
     </div>
-  </body>
-</html>
+  </section>
+
+  <!-- About teaser -->
+  <section class="about-teaser">
+    <div class="container about-inner">
+      <p class="about-quote">{about_teaser}</p>
+      <a href={about_cta_url} class="btn-ghost">{about_cta_label}</a>
+    </div>
+  </section>
+
+  <!-- Sessions teaser -->
+  <section class="sessions-teaser">
+    <div class="container sessions-inner">
+      <div class="card">
+        <h3>One-off sessions</h3>
+        <p>Drop in for a taster — no experience needed.</p>
+        <a href="/sessions" class="btn-ghost teaser-link">Learn more</a>
+      </div>
+      <div class="card">
+        <h3>Ten-week courses</h3>
+        <p>A full programme to really develop your circus skills.</p>
+        <a href="/sessions" class="btn-ghost teaser-link">Learn more</a>
+      </div>
+    </div>
+  </section>
+</Base>
 
 <style>
-  .decor-rings {
-    position: fixed;
-    right: -150px;
-    top: -150px;
-    width: 460px;
-    height: 460px;
-    border-radius: 9999px;
-    border: 1px solid rgba(200, 57, 26, 0.12);
-    box-shadow: 0 0 0 90px rgba(200, 57, 26, 0.06), 0 0 0 180px rgba(200, 57, 26, 0.04);
+  .hero {
+    background: var(--bg);
+    padding: var(--space-lg) 0;
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg);
+    align-items: center;
+  }
+
+  @media (max-width: 700px) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+    }
+    .hero-image-wrap {
+      display: flex;
+      justify-content: center;
+    }
+  }
+
+  .hero-text h1 {
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: var(--space-sm);
+  }
+
+  .hero-sub {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+    margin-bottom: var(--space-md);
+    max-width: 480px;
+    line-height: 1.6;
+  }
+
+  .hero-image-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-ring {
+    position: absolute;
+    width: 430px;
+    height: 430px;
+    border-radius: 50%;
+    border: 2px solid var(--ring-colour);
     pointer-events: none;
-    z-index: 0;
+  }
+
+  .hero-img {
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .about-teaser {
+    padding: var(--space-lg) 0;
+    text-align: center;
+    border-top: 1px solid var(--rule);
+  }
+
+  .about-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  .about-quote {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    font-weight: 300;
+    max-width: 640px;
+    line-height: 1.4;
+  }
+
+  .sessions-teaser {
+    padding: var(--space-lg) 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .sessions-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+  }
+
+  @media (max-width: 600px) {
+    .sessions-inner {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .card h3 {
+    font-size: 1.3rem;
+    margin-bottom: var(--space-xs);
+  }
+
+  .card p {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+
+  .teaser-link {
+    margin-top: var(--space-sm);
+    display: inline-block;
   }
 </style>

@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEntry } from 'astro:content';
+
+const entry = await getEntry('sessions', 'index');
+const { title, intro, one_off_title, one_off_body, one_off_cta, course_title, course_body, course_cta, contact_url, session_image_alt } = entry.data;
+---
+<!-- Photo: Unsplash (unsplash.com) -->
+<Base title="Sessions">
+  <section class="sessions">
+    <div class="container">
+      <h1>{title}</h1>
+      <p class="intro">{intro}</p>
+
+      <div class="card session-card">
+        <h2>{one_off_title}</h2>
+        <p>{one_off_body}</p>
+        <a href={contact_url} class="btn-primary">{one_off_cta}</a>
+      </div>
+
+      <div class="sessions-image-wrap">
+        <img
+          src="/images/sessions.jpg"
+          alt={session_image_alt}
+          class="sessions-img"
+          width="1200"
+          height="675"
+        />
+      </div>
+
+      <div class="card session-card">
+        <h2>{course_title}</h2>
+        <p>{course_body}</p>
+        <a href={contact_url} class="btn-primary">{course_cta}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sessions {
+    padding: var(--space-lg) 0;
+  }
+
+  .sessions h1 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 600;
+    margin-bottom: var(--space-sm);
+  }
+
+  .intro {
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+    max-width: 640px;
+    margin-bottom: var(--space-lg);
+    line-height: 1.6;
+  }
+
+  .session-card {
+    margin-bottom: var(--space-md);
+  }
+
+  .session-card h2 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: var(--space-sm);
+  }
+
+  .session-card p {
+    color: var(--ink-soft);
+    margin-bottom: var(--space-md);
+    max-width: 640px;
+    line-height: 1.7;
+  }
+
+  .sessions-image-wrap {
+    margin: var(--space-md) 0;
+  }
+
+  .sessions-img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+  }
+</style>
