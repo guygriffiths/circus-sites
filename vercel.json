@@ -2,19 +2,10 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "installCommand": "npm run install:all",
-  "rewrites": [
-    {
-      "source": "/thefeelgoodcircus/:path*",
-      "destination": "/thefeelgoodcircus/:path*"
-    },
-    {
-      "source": "/jugglingkindness/:path*",
-      "destination": "/jugglingkindness/:path*"
-    }
-  ],
   "env": {
     "NODE_ENV": "production"
   }
 }
+
 
 
