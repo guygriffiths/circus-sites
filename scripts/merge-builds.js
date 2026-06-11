@@ -1,39 +1,76 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { promises as fsPromises } from 'fs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.join(__dirname, '..');
 const distDir = path.join(rootDir, 'dist');
 const sitesDir = path.join(rootDir, 'sites');
 
-// Create dist directory if it doesn't exist
-if (!fs.existsSync(distDir)) {
-  fs.mkdirSync(distDir, { recursive: true });
+async function copyDirAsync(src, dst) {
+  // Remove destination if it exists
+  try {
+    await fsPromises.rm(dst, { recursive: true, force: true });
+  } catch (error) {
+    // Ignore if directory doesn't exist
+  }
+
+  await fsPromises.mkdir(dst, { recursive: true });
+
+  const files = await fsPromises.readdir(src);
+  for (const file of files) {
+    const srcPath = path.join(src, file);
+    const dstPath = path.join(dst, file);
+
+    const stat = await fsPromises.stat(srcPath);
+    if (stat.isDirectory()) {
+      await copyDirAsync(srcPath, dstPath);
+    } else {
+      await fsPromises.copyFile(srcPath, dstPath);
+    }
+  }
 }
 
-// Copy thefeelgoodcircus build to dist/thefeelgoodcircus
-const tgcSrcDir = path.join(sitesDir, 'thefeelgoodcircus', 'dist');
-const tgcDstDir = path.join(distDir, 'thefeelgoodcircus');
-if (fs.existsSync(tgcSrcDir)) {
-  console.log(`Copying thefeelgoodcircus from ${tgcSrcDir} to ${tgcDstDir}`);
-  copyDirSync(tgcSrcDir, tgcDstDir);
-} else {
-  console.warn(`Source directory not found: ${tgcSrcDir}`);
-}
+async function main() {
+  try {
+    // Create dist directory if it doesn't exist
+    await fsPromises.mkdir(distDir, { recursive: true });
 
-// Copy jugglingkindness build to dist/jugglingkindness
-const jkSrcDir = path.join(sitesDir, 'jugglingkindness', 'dist');
-const jkDstDir = path.join(distDir, 'jugglingkindness');
-if (fs.existsSync(jkSrcDir)) {
-  console.log(`Copying jugglingkindness from ${jkSrcDir} to ${jkDstDir}`);
-  copyDirSync(jkSrcDir, jkDstDir);
-} else {
-  console.warn(`Source directory not found: ${jkSrcDir}`);
-}
+    // Copy thefeelgoodcircus build to dist/thefeelgoodcircus
+    const tgcSrcDir = path.join(sitesDir, 'thefeelgoodcircus', 'dist');
+    const tgcDstDir = path.join(distDir, 'thefeelgoodcircus');
+    try {
+      const tgcStat = await fsPromises.stat(tgcSrcDir);
+      if (tgcStat.isDirectory()) {
+        console.log(`Copying thefeelgoodcircus from ${tgcSrcDir} to ${tgcDstDir}`);
+        await copyDirAsync(tgcSrcDir, tgcDstDir);
+      }
+    } catch (error) {
+      if (error.code !== 'ENOENT') {
+        throw error;
+      }
+      console.warn(`Source directory not found: ${tgcSrcDir}`);
+    }
 
-// Create a simple index.html at the root that can serve as a default landing page
-const indexContent = `<!DOCTYPE html>
+    // Copy jugglingkindness build to dist/jugglingkindness
+    const jkSrcDir = path.join(sitesDir, 'jugglingkindness', 'dist');
+    const jkDstDir = path.join(distDir, 'jugglingkindness');
+    try {
+      const jkStat = await fsPromises.stat(jkSrcDir);
+      if (jkStat.isDirectory()) {
+        console.log(`Copying jugglingkindness from ${jkSrcDir} to ${jkDstDir}`);
+        await copyDirAsync(jkSrcDir, jkDstDir);
+      }
+    } catch (error) {
+      if (error.code !== 'ENOENT') {
+        throw error;
+      }
+      console.warn(`Source directory not found: ${jkSrcDir}`);
+    }
+
+    // Create a simple index.html at the root that can serve as a default landing page
+    const indexContent = `<!DOCTYPE html>
 <html>
 <head>
   <meta charset="utf-8">
@@ -55,27 +92,13 @@ const indexContent = `<!DOCTYPE html>
 <body></body>
 </html>`;
 
-fs.writeFileSync(path.join(distDir, 'index.html'), indexContent);
-console.log('Created root index.html');
-
-function copyDirSync(src, dst) {
-  if (fs.existsSync(dst)) {
-    fs.rmSync(dst, { recursive: true });
-  }
-  fs.mkdirSync(dst, { recursive: true });
-
-  const files = fs.readdirSync(src);
-  for (const file of files) {
-    const srcPath = path.join(src, file);
-    const dstPath = path.join(dst, file);
-
-    const stat = fs.statSync(srcPath);
-    if (stat.isDirectory()) {
-      copyDirSync(srcPath, dstPath);
-    } else {
-      fs.copyFileSync(srcPath, dstPath);
-    }
+    await fsPromises.writeFile(path.join(distDir, 'index.html'), indexContent);
+    console.log('Created root index.html');
+    console.log('Build merge complete!');
+  } catch (error) {
+    console.error('Error during build merge:', error);
+    process.exit(1);
   }
 }
 
-console.log('Build merge complete!');
+main();

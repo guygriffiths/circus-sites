@@ -14,7 +14,5 @@
     "preview": "npm run build && node scripts/serve-merged.js",
     "install:all": "npm install && cd sites/thefeelgoodcircus && npm install && cd ../jugglingkindness && npm install"
   },
-  "devDependencies": {
-    "rimraf": "^5.0.0"
-  }
+  "devDependencies": {}
 }
