@@ -85,7 +85,27 @@ async function main() {
       window.location.href = '/jugglingkindness/';
     } else {
       // For local development or other domains, show a list
-      document.body.innerHTML = '<h1>Circus Sites</h1><ul><li><a href="/thefeelgoodcircus/">The Feel Good Circus</a></li><li><a href="/jugglingkindness/">Juggling Kindness</a></li></ul>';
+      const h1 = document.createElement('h1');
+      h1.textContent = 'Circus Sites';
+
+      const ul = document.createElement('ul');
+
+      const li1 = document.createElement('li');
+      const a1 = document.createElement('a');
+      a1.href = '/thefeelgoodcircus/';
+      a1.textContent = 'The Feel Good Circus';
+      li1.appendChild(a1);
+      ul.appendChild(li1);
+
+      const li2 = document.createElement('li');
+      const a2 = document.createElement('a');
+      a2.href = '/jugglingkindness/';
+      a2.textContent = 'Juggling Kindness';
+      li2.appendChild(a2);
+      ul.appendChild(li2);
+
+      document.body.appendChild(h1);
+      document.body.appendChild(ul);
     }
   </script>
 </head>

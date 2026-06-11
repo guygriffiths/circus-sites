@@ -12,7 +12,7 @@
     "build:jugglingkindness": "cd sites/jugglingkindness && npm run build",
     "copy:outputs": "node scripts/merge-builds.js",
     "preview": "npm run build && node scripts/serve-merged.js",
-    "install:all": "npm install && cd sites/thefeelgoodcircus && npm install && cd ../jugglingkindness && npm install && cd ../.."
+    "install:all": "node scripts/install-all.mjs"
   },
   "devDependencies": {}
 }
