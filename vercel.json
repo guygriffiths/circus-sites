@@ -1,5 +1,35 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "installCommand": "npm run install:all"
+  "installCommand": "npm run install:all",
+  "rewrites": [
+    {
+      "source": "/thefeelgoodcircus/:path*",
+      "destination": "/thefeelgoodcircus/:path*"
+    },
+    {
+      "source": "/jugglingkindness/:path*",
+      "destination": "/jugglingkindness/:path*"
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:www\\.)?thefeelgoodcircus\\.(?:co\\.uk|org|com|net|vercel\\.app)(?::\\d+)?$"
+        }
+      ],
+      "destination": "/thefeelgoodcircus/:path*"
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:www\\.)?jugglingkindness\\.(?:co\\.uk|org|com|net|vercel\\.app)(?::\\d+)?$"
+        }
+      ],
+      "destination": "/jugglingkindness/:path*"
+    }
+  ]
 }
