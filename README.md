@@ -88,11 +88,9 @@ This repository is now configured to deploy as a **single Vercel project** from 
 - Install command: `npm run install:all`
 
 **Routing:**
-- Domain-based: Requests to `thefeelgoodcircus.co.uk` serve from `/thefeelgoodcircus/`, and `jugglingkindness.org` from `/jugglingkindness/`
-- Path-based: You can also visit `<domain>/thefeelgoodcircus/` or `<domain>/jugglingkindness/` on any domain
-
-**Vercel Rewrites:**
-The `vercel.json` includes rewrites to properly serve static assets from each site's subdirectory.
+- Domain-based: Configure each domain in Vercel dashboard. The root `index.html` redirects based on hostname to the appropriate site
+- Path-based: Both sites accessible at `<domain>/thefeelgoodcircus/` or `<domain>/jugglingkindness/` on any domain
+- Static files: Vercel automatically serves all static files from subdirectories in the output directory
 
 ## Building individual sites
 

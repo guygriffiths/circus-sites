@@ -7,7 +7,7 @@ import { promises as fsPromises } from 'fs';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.join(__dirname, '..');
 const distDir = path.join(rootDir, 'dist');
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 function getMimeType(filePath) {
   const ext = path.extname(filePath);
@@ -60,7 +60,7 @@ async function handleRequest(req, res) {
     }
 
     // Handle trailing slashes
-    if (url.endsWith('/') && !url.endsWith('index.html')) {
+    if (url.endsWith('/')) {
       filePath = path.join(filePath, 'index.html');
     }
 
